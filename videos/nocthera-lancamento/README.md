@@ -1,7 +1,7 @@
 # Realms of Nocthera — trailer de lançamento (papercraft)
 
 Vídeo de divulgação do lançamento de **Realms of Nocthera** em **19/12/2026**, no estilo pop-up de papel da skill
-`skills/papercraft`. 42 s, 1920x1080, 30 fps, com trilha de piano e sons de papel.
+`skills/papercraft`. 42 s, 1920x1080, 30 fps, com trilha de piano, sons de papel e **vozes em pt-BR** (ElevenLabs, modelo `eleven_v4`).
 
 Arquivo final: `nocthera-lancamento-19-12-2026.mp4`
 
@@ -17,6 +17,22 @@ Arquivo final: `nocthera-lancamento-19-12-2026.mp4`
 
 Trilha: piano de feltro em ré menor, 80 bpm (um compasso = 3 s; os cortes caem nos compassos), que resolve em ré maior no emblema (`score.js`).
 
+## Vozes
+
+| Tempo | Voz | Fala |
+|---|---|---|
+| 2,5 s | Nassif (narrador) | "Por eras, Yggdrasil guardou os mundos de Nocthera." |
+| 10,9 s | Nassif | "Mas a lua sangrou…" |
+| 14,2 s | Nassif | "…e o CAOS despertou." |
+| 16,7 s | Mauricio Nocce (Cavaleiro do Vazio) | "O Vazio… chegou." |
+| 19,4 s | Nassif | "Seis povos. Seis vocações." |
+| 27,2 s | Will Brian (o cavaleiro) | "Nocthera não vai cair." |
+| 29,5 s | Mauricio Nocce | "Tudo cai." |
+| 31,1 s | Nassif | "Forje a sua lenda." |
+| 34,4 s | Nassif | "Realms of Nocthera. Lançamento: 19 de dezembro." |
+
+As falas e os tempos ficam em `voices/lines.tsv`; os takes gerados, em `voices/takes/`. A música e o papel baixam ~8 dB sob a voz (sidechain).
+
 ## Arquivos
 
 - `scene.js`: o mundo e o filme (a paper spec no topo, as peças, os cues, a câmera, a luz por plano)
@@ -25,7 +41,8 @@ Trilha: piano de feltro em ré menor, 80 bpm (um compasso = 3 s; os cortes caem 
 - `harness.js`, `lib/`: copiados de `skills/papercraft/assets` sem mudanças
 - `assets/`: o símbolo e o logotipo do jogo e a fonte Cinzel (do repositório Realms-of-Nocthera-2)
 - `vendor/`: three.js r187
-- `tools/stills.mjs`, `tools/render.mjs`, `tools/encode.sh`: quadros de revisão, renderização quadro a quadro e MP4
+- `voices/`: as falas (`lines.tsv`) e os takes em MP3 do ElevenLabs
+- `tools/stills.mjs`, `tools/render.mjs`, `tools/voice.py`, `tools/encode.sh`: quadros de revisão, renderização quadro a quadro, trilha de voz e MP4
 
 ## Renderizar de novo
 
@@ -33,7 +50,8 @@ Trilha: piano de feltro em ré menor, 80 bpm (um compasso = 3 s; os cortes caem 
 python3 -m http.server -d videos/nocthera-lancamento 8000   # ver ao vivo em http://localhost:8000/
 node tools/stills.mjs /tmp/st 960x540 4 12 22 30 40           # quadros de revisão em tempos do filme
 node tools/render.mjs /tmp/r 1920x1080 42 30                  # todos os quadros + paper.wav + music.wav
-tools/encode.sh /tmp/r nocthera-lancamento-19-12-2026.mp4     # mixagem (papel 18 dB abaixo da música, -16 LUFS) e MP4
+python3 tools/voice.py /tmp/r                                 # voices/lines.tsv -> voice.wav
+tools/encode.sh /tmp/r nocthera-lancamento-19-12-2026.mp4     # mixagem (com voz: música abaixa sob ela) (papel 18 dB abaixo da música, -16 LUFS) e MP4
 ```
 
 Para trocar um texto, edite `titles.js`. Para mudar quando algo se ergue, edite os `H.cue(...)` em `scene.js`.
