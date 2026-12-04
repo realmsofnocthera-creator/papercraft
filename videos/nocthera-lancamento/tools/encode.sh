@@ -11,7 +11,7 @@ ffmpeg -y -hide_banner -loglevel error -i "$D/paper.wav" -i "$D/music.wav" -filt
   "[0]volume=${PG}dB[p];[1]anull[m];[p][m]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000" \
   -c:a pcm_s16le "$D/mix.wav"
 ffmpeg -y -hide_banner -loglevel error -framerate "$FPS" -i "$D/frames/f_%05d.jpg" -i "$D/mix.wav" \
-  -c:v libx264 -profile:v high -preset slow -crf 17 -pix_fmt yuv420p \
+  -c:v libx264 -profile:v high -preset slow -crf 22 -pix_fmt yuv420p \
   -vf "scale=in_range=full:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
   -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart "$OUT"
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,sample_rate -show_entries format=duration -of compact "$OUT"
