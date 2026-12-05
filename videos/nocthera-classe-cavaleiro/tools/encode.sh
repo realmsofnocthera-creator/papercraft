@@ -26,8 +26,10 @@ else
 fi
 FC+="volume=-10dB,alimiter=limit=0.9:attack=2:release=60,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"
 ffmpeg -y -hide_banner -loglevel error "${IN[@]}" -filter_complex "$FC" -c:a pcm_s16le "$D/mix.wav"
+# The delivery file is always the optimized one: H.264 High 4.2, yuv420p, BT.709, 30 fps, a keyframe every 2 s, CRF 26 capped at
+# 3.5 Mbps (VBV), AAC 128 kbit/s, moov atom first (faststart). That plays everywhere (Reels, TikTok, Shorts, WhatsApp, Steam) at ~13 MB / 30 s.
 ffmpeg -y -hide_banner -loglevel error -framerate "$FPS" -i "$D/frames/f_%05d.jpg" -i "$D/mix.wav" \
-  -c:v libx264 -profile:v high -preset slow -crf 22 -pix_fmt yuv420p \
+  -c:v libx264 -profile:v high -level 4.2 -preset slow -crf 26 -maxrate 3500k -bufsize 7000k -g $((FPS*2)) -keyint_min "$FPS" -sc_threshold 0 -bf 2 -pix_fmt yuv420p \
   -vf "scale=in_range=full:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
-  -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart "$OUT"
+  -c:a aac -b:a 128k -ar 48000 -ac 2 -shortest -map_metadata -1 -movflags +faststart "$OUT"
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,sample_rate -show_entries format=duration -of compact "$OUT"

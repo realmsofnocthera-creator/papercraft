@@ -119,7 +119,7 @@ add(boom(1.8, 62, 30, 1.4), T['hit3'], 1.0); add(rumble(1.4, 1.2), T['hit3'] + 0
 # Instinto de Sobrevivência: two void bolts strike him, he roars
 for b0, b1 in [(T['bolt'], T['boltHit']), (T['bolt2'], T['bolt2Hit'])]:
     add(shimmer(0.9, 330, 0.9, False), b0, 0.55, 0.4); add(whoosh(0.4, 900, 300, 0.6), b0 + 0.05, 0.5, 0.2); add(boom(1.1, 80, 42), b1, 0.75); add(shimmer(1.2, 1100, 0.8, False), b1, 0.45, -0.2)
-add(roar(1.4, 88, 1.0), T['roar'] - 0.05, 0.9); add(puff(1.0, 1.0), T['roar'] + 0.05, 0.6); add(boom(1.2, 55, 34, 0.8), T['roar'], 0.5)
+add(roar(1.4, 88, 1.0), T['roar'] - 0.05, 0.45); add(puff(1.0, 1.0), T['roar'] + 0.05, 0.6); add(boom(1.2, 55, 34, 0.8), T['roar'], 0.5)
 # Resistência Bárbara: the big blow, the totem, he stands
 add(shimmer(1.2, 300, 0.9, False), T['vslash'] - 0.25, 0.6, 0.4); add(whoosh(0.4, 600, 2600, 1.0), T['vslash'], 0.8, 0.3); add(boom(1.4, 70, 36), T['down'], 0.85); add(clang(260, 1.6, 0.8), T['down'], 0.6, -0.2)
 add(rumble(1.0, 0.7), T['totem'], 0.6, -0.3); add(clang(180, 2.0, 0.6), T['totem'] + 0.3, 0.4, -0.3); add(boom(1.0, 80, 46, 0.8), T['upAgain'], 0.6); add(roar(0.6, 105, 0.6), T['upAgain'] + 0.05, 0.45)

@@ -38,18 +38,27 @@ Os cortes caem no compasso da trilha (100 bpm): 3,0 · 6,6 · 8,4 · 10,8 · 13,
 
 ## Vozes
 
-Quando fiz este vídeo, o ElevenLabs estava fora do ar. Por isso usei takes já gerados, com as mesmas vozes:
+Geradas com o ElevenLabs (`eleven_v4`), com as mesmas vozes dos outros vídeos: Nassif (narrador), Will Brian (o Bárbaro)
+e Mauricio Nocce (Cavaleiro do Vazio).
 
-| Tempo | Voz | Fala | De onde veio |
-|---|---|---|---|
-| 6,75 s | Mauricio Nocce (Cavaleiro do Vazio) | "O Vazio… chegou." | trailer |
-| 16,4 s | Mauricio Nocce | "Ajoelhe-se." | vídeo do Cavaleiro |
-| 22,05 s | Nassif (narrador) | "Forje a sua lenda." | trailer |
-| 24,5 s | Nassif | "Realms of Nocthera. Escolha a sua vocação." | vídeo do Cavaleiro |
+| Tempo | Voz | Fala |
+|---|---|---|
+| 0,4 s | Nassif | "Faltam quatorze dias." |
+| 3,25 s | Nassif | "Bárbaro. Quanto mais ferido, mais perigoso." |
+| 7,2 s | Mauricio Nocce | "O Vazio… chegou." (take do trailer) |
+| 14,7 s | Will Brian | [rugido] "Isso é tudo?!" |
+| 16,95 s | Mauricio Nocce | "Ajoelhe-se." (take do vídeo do Cavaleiro) |
+| 18,3 s | Will Brian | "Ainda estou de pé." |
+| 22,05 s | Nassif | "Forje a sua lenda." (take do trailer) |
+| 24,5 s | Nassif | "Realms of Nocthera. Escolha a sua vocação." (take do vídeo do Cavaleiro) |
 
-As falas que faltam (o narrador dizendo "Faltam quatorze dias" e a voz do próprio Bárbaro) estão anotadas em
-`voices/lines.tsv`. Quando o ElevenLabs voltar, basta gerar esses takes, colocar o id na primeira coluna e rodar
-`tools/voice.py` e `tools/encode.sh` de novo. Não é preciso renderizar os quadros outra vez.
+O rugido e "Isso é tudo?!" são um take só, com a pausa do meio cortada. Em "Ainda estou de pé" cortei a respiração do começo.
+A outra versão de cada fala nova fica em `voices/takes/alt/`. Os tempos ficam em `voices/lines.tsv`.
+
+## MP4 otimizado
+
+`tools/encode.sh` sempre gera o arquivo para postar: H.264 High 4.2, yuv420p, BT.709, 30 fps, keyframe a cada 2 s,
+CRF 26 com teto de 3,5 Mbps, AAC 128 kbit/s e `faststart` (começa a tocar sem baixar tudo). Fica com cerca de 13 MB para 30 s.
 
 ## Renderizar de novo
 
